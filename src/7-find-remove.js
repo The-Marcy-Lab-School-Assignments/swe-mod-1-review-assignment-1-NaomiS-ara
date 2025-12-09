@@ -6,9 +6,13 @@ Analyze the following code. Explain what happens when the function is called. Th
 */
 const findAndRemove = (arr, target) => {
   const index = arr.indexOf(target);
+
+  if (index === -1) {
+    return arr;
+  }
   arr.splice(index, 1);
   return arr;
-}
+};
 
 const items = ["apple", "banana", "orange"];
 findAndRemove(items, "grape");
