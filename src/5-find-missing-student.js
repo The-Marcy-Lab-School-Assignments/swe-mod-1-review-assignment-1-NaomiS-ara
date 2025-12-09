@@ -1,15 +1,26 @@
 const findMissingStudent = (yesterday, today) => {
-  // Your code here
-}
+   const todaySet = new Set(today);
+
+  
+  for (let i = 0; i < yesterday.length; i++) {
+    const student = yesterday[i];
+    if (!todaySet.has(student)) {
+      return student; 
+    }
+  }
+
+  
+  return "";
+};
 
 console.log(findMissingStudent(
   ["Maya", "Reuben", "Sarah", "James"],
   ["Maya", "Sarah", "James"]
 ));
-// "Reuben"
+
 
 console.log(findMissingStudent(
   ["Alex", "Jordan"],
   ["Jordan", "Alex"]
 ));
-// "" (no one missing)
+
